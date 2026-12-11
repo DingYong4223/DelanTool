@@ -31,6 +31,7 @@ source ~/.fun
 # Added by catdesk
 export PATH="$HOME/.catdesk/bin:$PATH"
 export PATH="$HOME/.venv/bin:$PATH"
+# Local app launchers (me, mg and mygit)
 export PATH="$HOME/.local/bin:$PATH"
 
 # Added by CatPaw
@@ -63,7 +64,6 @@ export PATH="/Users/delanding/.kimi-code/bin:$PATH"
 
 
 
-source ~/.moaextrc
 alias mvn8='JAVA_HOME=$(/usr/libexec/java_home -v 1.8) mvn'
 alias mvn8='JAVA_HOME=$(/usr/libexec/java_home -v 1.8) mvn'
 
@@ -72,3 +72,17 @@ function java8() {
   local jh=$(/usr/libexec/java_home -v 1.8)
   "$jh/bin/java" "$@"
 }
+
+source ~/.moaextrc
+
+# HPX CLI completion
+fpath=($HOME/.zsh/completions $fpath)
+autoload -U compinit && compinit
+
+# Craft Anything CLI
+typeset -U path
+path=("$HOME/devsoft/craft-anything-cli" "${path[@]}")
+
+# MyEditor debug CLI
+path=("$HOME/ProjDYDoing/gitself/MyEditor/bin" "${path[@]}")
+[[ ! -r "$HOME/ProjDYDoing/gitself/MyEditor/bin/me-shell.zsh" ]] || source "$HOME/ProjDYDoing/gitself/MyEditor/bin/me-shell.zsh"
